@@ -1,13 +1,29 @@
 /**
  * Your public site profile — edit this file to personalize the portfolio.
- * Keep `siteOrigin` + `siteBase` in sync with `astro.config.ts`.
+ * `astro.config.ts` reads `siteOrigin` + `siteBase` from here.
  *
- * GitHub Pages (project site): siteOrigin = https://YOUR_USERNAME.github.io,
- * siteBase = /REPO_NAME (leading slash, no trailing slash).
- * Custom domain at root: set siteBase to "/".
+ * ## GitHub Pages URL (project repo)
+ * The live path is always: `https://<github-username>.github.io/<repo-name>/`
+ * You cannot pick an arbitrary path — it must match the repository name on GitHub.
+ *
+ * To use a shorter URL (e.g. `.../portfolio/` instead of `.../Portfolio-Website/`):
+ *   1. On GitHub: Repo → Settings → General → Repository name → rename (e.g. `portfolio`).
+ *   2. Set `portfolioRepo` below to that exact name.
+ *
+ * Other options:
+ *   - **Root site** `https://USER.github.io/` (no `/repo/`): create a repo named `USER.github.io`
+ *     and host the site there with `portfolioRepo` + `siteBase` set to root (see below).
+ *   - **Custom domain** (e.g. `www.yourdomain.com`): GitHub repo → Settings → Pages → Custom domain,
+ *     add DNS records GitHub shows, then set `siteOrigin` to `https://www.yourdomain.com` and
+ *     `siteBase` to `"/"`, and add a `public/CNAME` file (see GitHub Pages docs).
  */
 export const siteOrigin = "https://jigyasabisht.github.io";
-export const siteBase = "/personal-portfolio";
+
+/** Must match the GitHub repository name — it becomes the site path: `/{portfolioRepo}/` */
+export const portfolioRepo = "Portfolio-Website";
+
+/** Astro `base` — same as GitHub Pages path `/{repo}/`. For a custom domain at site root, set `siteOrigin` and use `siteBase: "/"` (see comment block above). */
+export const siteBase = `/${portfolioRepo}`;
 
 export const person = {
   fullName: "Jigyasa Bisht",
@@ -25,7 +41,7 @@ export const contactEmail = "jigyasabisht0789@gmail.com";
 
 export const links = {
   githubUser: "jigyasabisht",
-  portfolioRepo: "personal-portfolio",
+  portfolioRepo,
   linkedinSlug: "jigyasabisht",
   /** Your Medium profile (posts use full article URLs in `blogPosts`). */
   mediumProfileUrl: "https://medium.com/@jigyasabisht",
