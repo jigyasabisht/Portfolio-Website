@@ -42,7 +42,8 @@ jobs:
       - name: Build
         run: npm run build
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        # v5 is not available on all runners / GHES; v4 is the stable marketplace tag.
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
 
@@ -58,4 +59,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
