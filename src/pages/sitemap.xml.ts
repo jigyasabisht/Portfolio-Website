@@ -7,10 +7,10 @@ export const GET: APIRoute = async () => {
   const staticPages = [
     { url: "", priority: "1.0", changefreq: "weekly" },
     { url: "#about", priority: "0.8", changefreq: "monthly" },
-    { url: "#highlights", priority: "0.75", changefreq: "monthly" },
-    { url: "#projects", priority: "0.9", changefreq: "weekly" },
-    { url: "#building", priority: "0.7", changefreq: "monthly" },
+    { url: "#experience", priority: "0.8", changefreq: "monthly" },
     { url: "#skills", priority: "0.7", changefreq: "monthly" },
+    { url: "#projects", priority: "0.9", changefreq: "weekly" },
+    { url: "#blogs", priority: "0.75", changefreq: "weekly" },
     { url: "#contact", priority: "0.8", changefreq: "monthly" },
     { url: "#commits", priority: "0.65", changefreq: "monthly" },
   ];

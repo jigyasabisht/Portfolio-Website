@@ -78,7 +78,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
 <style>
   .project {
     padding: 0;
-    border-top: 1px dashed rgba(167, 192, 128, 0.28);
+    border-top: 1px dashed rgba(var(--accent-rgb), 0.28);
     border-radius: 0;
     background: none;
     box-shadow: none;
@@ -90,7 +90,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
 
   .project:hover {
     transform: translateX(2px);
-    border-top-color: rgba(181, 214, 145, 0.6);
+    border-top-color: rgba(160, 200, 250, 0.65);
   }
 
   .project-content {
@@ -112,7 +112,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
     font-size: 1.35rem;
     font-weight: 400;
     margin: 0 0 0.3rem 0;
-    color: #d1ddab;
+    color: #cfd9ec;
     letter-spacing: 0.03em;
     line-height: 1.2;
     font-family: var(--font-display);
@@ -128,7 +128,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
 
   .project-tech {
     background: none;
-    color: #98ab89;
+    color: #8a9bb0;
     padding: 0;
     font-size: var(--font-size-xs);
     font-weight: 500;
@@ -149,7 +149,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
     transform: translateY(-50%);
     width: 0.35rem;
     height: 0.08rem;
-    background: rgba(167, 192, 128, 0.62);
+    background: rgba(var(--accent-rgb), 0.62);
   }
 
   .project-description {
@@ -173,7 +173,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: #d2ddb0;
+    color: #d0dae8;
     text-decoration: none !important;
     font-size: var(--font-size-xs);
     font-weight: 400;
@@ -183,14 +183,14 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
     padding: 0;
     border-radius: 0;
     border: none;
-    border-bottom: 1px dashed rgba(167, 192, 128, 0.45);
+    border-bottom: 1px dashed rgba(var(--accent-rgb), 0.45);
     background: none;
     transition: var(--transition-smooth);
   }
 
   .project-link:hover {
-    color: #e1f0bc;
-    border-bottom-color: rgba(181, 214, 145, 0.72);
+    color: #deeef8;
+    border-bottom-color: rgba(160, 200, 250, 0.78);
     text-decoration: none !important;
     opacity: 1;
     transform: translateY(-1px);
@@ -200,7 +200,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: #b6c79d;
+    color: #a8b5cc;
     font-size: var(--font-size-xs);
     font-weight: 500;
     font-family: var(--font-mono);
@@ -213,7 +213,7 @@ const { title, description, tech, github, live, stars, index } = Astro.props;
   .star-badge svg {
     width: 0.65rem;
     height: 0.65rem;
-    fill: #d8e8b2;
+    fill: #d4e4f6;
   }
 
   @media (max-width: 768px) {

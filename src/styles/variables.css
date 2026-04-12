@@ -1,8 +1,9 @@
 :root {
-  --accent-color: #a7c080;
-  --accent-strong: #b5d691;
-  --accent-soft: rgba(167, 192, 128, 0.22);
-  --accent-color-alpha: rgba(167, 192, 128, 0.2);
+  --accent-rgb: 108, 168, 235;
+  --accent-color: #6ca8eb;
+  --accent-strong: #8bbaf3;
+  --accent-soft: rgba(var(--accent-rgb), 0.22);
+  --accent-color-alpha: rgba(var(--accent-rgb), 0.2);
 
   --bg-color: #232d31;
   --bg-elevated: #2c373b;
@@ -10,12 +11,12 @@
   --bg-panel-strong: #344147;
   --fg-color: #e2dbc8;
   --primary-text: #e2dbc8;
-  --secondary-text: #9fb191;
-  --tertiary-text: #889a81;
-  --border-color: rgba(167, 192, 128, 0.2);
-  --hover-bg: rgba(167, 192, 128, 0.12);
+  --secondary-text: #9fb4d4;
+  --tertiary-text: #8899b8;
+  --border-color: rgba(var(--accent-rgb), 0.2);
+  --hover-bg: rgba(var(--accent-rgb), 0.12);
   --glass-bg: rgba(35, 45, 49, 0.76);
-  --edge-highlight: inset 0 1px 0 rgba(233, 236, 210, 0.06);
+  --edge-highlight: inset 0 1px 0 rgba(210, 228, 248, 0.06);
   --shadow-glass: 0 10px 28px rgba(17, 23, 24, 0.48);
   --shadow: 0 4px 10px rgba(17, 23, 24, 0.35);
   --shadow-raised: 0 22px 40px rgba(17, 23, 24, 0.52);

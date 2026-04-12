@@ -6,31 +6,66 @@
  * siteBase = /REPO_NAME (leading slash, no trailing slash).
  * Custom domain at root: set siteBase to "/".
  */
-export const siteOrigin = "https://yourusername.github.io";
+export const siteOrigin = "https://jigyasabisht.github.io";
 export const siteBase = "/personal-portfolio";
 
 export const person = {
-  fullName: "Your Name",
-  firstName: "Your",
-  heroLines: ["your", "name"] as const,
+  fullName: "Jigyasa Bisht",
+  firstName: "Jigyasa",
+  heroLines: ["jigyasa", "bisht"] as const,
   tagline:
-    "Short line about what you build — stack, focus areas, and what you care about in product and engineering.",
+    "Hi, I am Software Engineer building scalable, real-time digital experiences.",
   jobTitle: "Developer",
   keywords:
-    "Your Name, developer, TypeScript, Astro, web development, portfolio",
+    "Jigyasa Bisht, developer, JAVA, Spring boot, web development, portfolio",
   twitterHandle: "" as string,
 };
 
-export const contactEmail = "you@example.com";
+export const contactEmail = "jigyasabisht0789@gmail.com";
 
 export const links = {
-  githubUser: "yourusername",
+  githubUser: "jigyasabisht",
   portfolioRepo: "personal-portfolio",
-  linkedinSlug: "your-linkedin-slug",
+  linkedinSlug: "jigyasabisht",
+  /** Your Medium profile (posts use full article URLs in `blogPosts`). */
+  mediumProfileUrl: "https://medium.com/@jigyasabisht",
 };
 
+export type BlogPost = {
+  title: string;
+  /** Full Medium article URL */
+  url: string;
+  published?: string;
+  summary?: string;
+};
+
+/** Top Medium articles for the portfolio (first three are shown). Swap each `url` for the real “Copy link” URL from Medium. */
+export const blogPosts: BlogPost[] = [
+  {
+    title: "Building resilient APIs with Spring Boot",
+    url: "https://medium.com/@jigyasabisht/building-resilient-apis-with-spring-boot",
+    published: "Mar 2026",
+    summary:
+      "Patterns for validation, error handling, and testing services so production failures are rare and debuggable.",
+  },
+  {
+    title: "PostgreSQL at scale: what actually mattered",
+    url: "https://medium.com/@jigyasabisht/postgresql-at-scale-lessons",
+    published: "Jan 2026",
+    summary:
+      "Indexing choices, connection pooling, and query plans that moved the needle on latency and cost.",
+  },
+  {
+    title: "Shipping faster with Angular and a clear component model",
+    url: "https://medium.com/@jigyasabisht/angular-component-model-shipping-faster",
+    published: "Nov 2025",
+    summary:
+      "How we structured modules and state so features shipped with less rework and fewer regressions.",
+  },
+];
+
 export const siteBrand = {
-  defaultTitle: "Your Name",
+  defaultTitle: "Jigyasa Bisht",
   ogSiteName: "Portfolio",
   description:
     "Personal portfolio — projects, stack, and contact. Built with Astro.",
@@ -61,50 +96,57 @@ export const schema = {
 export const contributionUsername = links.githubUser;
 
 export const aboutParagraphs = [
-  "Edit this copy in `src/site.ts` to describe your background, what you ship, and what you want people to remember.",
-  "Projects and ordering live in `src/content/projects` as Markdown with frontmatter — no layout changes required.",
+  "I engineer systems built for scale, speed, and real-world complexity",
+
+  "I focus on building robust backend systems, optimizing performance, and designing architectures that handle growth effortlessly.",
+
+  "When I’m not coding, I write, play sports, and think in chess moves — always planning a few steps ahead.",
 ];
 
-export const highlights = [
+export const workExperience = [
   {
-    metric: "01",
-    label: "One config file (`src/site.ts`) drives branding, links, and on-page metrics.",
-  },
+    title: "Senior Software Engineer",
+    company: "Bajaj Finserv Direct Limited",
+    dateRange: "March 2026 – Present",
+    summary:
+"Leading a team to build scalable microservices powering the Life Insurance buy journey, architecting APIs for lead, quote, and payment systems while optimizing performance using Redis caching and efficient data design."  },
   {
-    metric: "Astro",
-    label: "Static-first output for fast loads and simple GitHub Pages hosting.",
-  },
+    title: "Software Engineer II",
+    company: "Bajaj Finserv Direct Limited",
+    dateRange: "Dec 2023 – Feb 2026",
+    summary:
+"Engineered 20+ microservices handling 10M+ monthly requests, built reusable payment routing systems, and developed headless, API-driven platforms powering multiple insurance journeys."    },
   {
-    metric: "OSS",
-    label: "Optional GitHub URLs on project cards for build-time star counts.",
-  },
+    title: "Software Engineer II",
+    company: "Bajaj Finserv Direct Limited",
+    dateRange: "Jul 2023 – Dec 2023",
+    summary:
+"Revamped a 2000+ page platform with reusable components, improving performance and Core Web Vitals while managing end-to-end deployments with zero downtime."  },
 ];
 
-export const building = [
-  {
-    name: "Your next project",
-    description: "Replace this list in `src/site.ts` with what you are actively shipping.",
-    status: "active",
-  },
-  {
-    name: "Content refresh",
-    description: "Add case studies under `src/content/projects` — frontmatter drives the grid.",
-    status: "active",
-  },
-];
-
-export const stackItems = [
-  { name: "TypeScript", icon: "typescript" },
-  { name: "JavaScript", icon: "javascript" },
-  { name: "Astro", icon: "astro" },
+/** `icon` is a Simple Icons slug for cdn.simpleicons.org (omit when no match). */
+export const stackItems: { name: string; icon?: string }[] = [
+  { name: "Java", icon: "openjdk" },
+  { name: "Spring Boot", icon: "springboot" },
+  { name: "Hibernate", icon: "hibernate" },
+  { name: "Angular", icon: "angular" },
   { name: "React", icon: "react" },
-  { name: "HTML/CSS", icon: "html5" },
-  { name: "Node.js", icon: "nodedotjs" },
-  { name: "Vite", icon: "vite" },
-  { name: "Git", icon: "git" },
-  { name: "GitHub Actions", icon: "githubactions" },
+  { name: "AEM" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "MongoDB", icon: "mongodb" },
+  { name: "Redis", icon: "redis" },
+  { name: "Kafka", icon: "apachekafka" },
+  { name: "RabbitMQ", icon: "rabbitmq" },
+  { name: "REST" },
   { name: "Docker", icon: "docker" },
-] as const;
+  { name: "Kubernetes", icon: "kubernetes" },
+  { name: "Postman", icon: "postman" },
+  { name: "Git", icon: "git" },
+  { name: "GitHub", icon: "github" },
+  { name: "AI", icon: "huggingface" },
+  { name: "Machine Learning", icon: "pytorch" },
+  { name: "Python", icon: "python" },
+];
 
 export function productionHomeUrl(): string {
   const o = siteOrigin.replace(/\/$/, "");
@@ -114,6 +156,10 @@ export function productionHomeUrl(): string {
 
 export function linkedinProfileUrl(): string {
   return `https://www.linkedin.com/in/${links.linkedinSlug}`;
+}
+
+export function mediumProfileUrl(): string {
+  return links.mediumProfileUrl.replace(/\/$/, "");
 }
 
 export function githubProfileUrl(): string {

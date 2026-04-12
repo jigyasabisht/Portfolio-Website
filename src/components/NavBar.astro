@@ -3,11 +3,11 @@ import { githubPortfolioSourceUrl, person } from "../site";
 
 const navLinks = [
   { name: "About", url: "#about" },
-  { name: "Highlights", url: "#highlights" },
-  { name: "Projects", url: "#projects" },
-  { name: "Building", url: "#building" },
-  { name: "Contact", url: "#contact" },
+  { name: "Experience", url: "#experience" },
   { name: "Stack", url: "#skills" },
+  { name: "Projects", url: "#projects" },
+  { name: "Blogs", url: "#blogs" },
+  { name: "Contact", url: "#contact" },
   { name: "Commits", url: "#commits" },
 ];
 ---
@@ -121,7 +121,7 @@ const navLinks = [
     display: flex;
     justify-content: center;
     padding: 0;
-    border-bottom: 1px solid rgba(167, 192, 128, 0.24);
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.24);
     background: linear-gradient(180deg, rgba(32, 39, 44, 0.9), rgba(43, 51, 57, 0.76));
     animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     transition:
@@ -178,7 +178,7 @@ const navLinks = [
     width: 0.25rem;
     height: 0.25rem;
     border-radius: 999px;
-    background: rgba(167, 192, 128, 0.46);
+    background: rgba(var(--accent-rgb), 0.46);
     margin: 0;
     flex-shrink: 0;
   }
@@ -238,7 +238,7 @@ const navLinks = [
     right: 0;
     bottom: -0.22rem;
     height: 1px;
-    background: rgba(181, 214, 145, 0.7);
+    background: rgba(160, 200, 250, 0.75);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.2s ease;

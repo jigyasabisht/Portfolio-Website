@@ -4,7 +4,6 @@ import {
   gmailComposeUrl,
   githubProfileUrl,
   linkedinProfileUrl,
-  links,
   person,
 } from "../site";
 
@@ -23,14 +22,14 @@ const introMailUrl = gmailComposeUrl({
       Reach out directly or use the form below.
     </p>
     <div class="contact-links">
-      <a href={introMailUrl} class="contact-link" target="_blank" rel="noopener">
-        <span>{TO_EMAIL}</span>
+      <a href={introMailUrl} class="contact-link" target="_blank" rel="noopener noreferrer">
+        <span>mail</span>
       </a>
-      <a href={githubProfileUrl()} class="contact-link" target="_blank" rel="noopener">
-        <span>github.com/{links.githubUser}</span>
+      <a href={githubProfileUrl()} class="contact-link" target="_blank" rel="noopener noreferrer">
+        <span>github</span>
       </a>
-      <a href={linkedinProfileUrl()} class="contact-link" target="_blank" rel="noopener">
-        <span>linkedin.com/in/{links.linkedinSlug}</span>
+      <a href={linkedinProfileUrl()} class="contact-link" target="_blank" rel="noopener noreferrer">
+        <span>linkedin</span>
       </a>
     </div>
   </div>
@@ -42,15 +41,6 @@ const introMailUrl = gmailComposeUrl({
         id="name"
         name="name"
         placeholder="Your name"
-        required
-      />
-    </div>
-    <div class="form-group">
-      <input
-        type="email"
-        id="email"
-        name="email"
-        placeholder="Your email"
         required
       />
     </div>
@@ -108,11 +98,10 @@ const introMailUrl = gmailComposeUrl({
 
       const formData = new FormData(form);
       const name = String(formData.get("name") ?? "").trim();
-      const email = String(formData.get("email") ?? "").trim();
       const message = String(formData.get("message") ?? "").trim();
 
-      if (!name || !email || !message) {
-        showNotification("Please fill all fields before sending.", "error");
+      if (!name || !message) {
+        showNotification("Please add your name and message before sending.", "error");
         isSubmitting = false;
         if (submitButton) {
           submitButton.disabled = false;
@@ -120,12 +109,12 @@ const introMailUrl = gmailComposeUrl({
         return;
       }
 
-      const composedBody = `name: ${name}\nemail: ${email}\n\n${message}`;
+      const composedBody = `From: ${name}\n\n${message}`;
       const gmailUrl = new URL("https://mail.google.com/mail/");
       gmailUrl.searchParams.set("view", "cm");
       gmailUrl.searchParams.set("fs", "1");
       gmailUrl.searchParams.set("to", toEmail);
-      gmailUrl.searchParams.set("su", "Hello");
+      gmailUrl.searchParams.set("su", "Portfolio inquiry");
       gmailUrl.searchParams.set("body", composedBody);
 
       window.open(gmailUrl.toString(), "_blank", "noopener,noreferrer");
@@ -180,7 +169,7 @@ const introMailUrl = gmailComposeUrl({
     align-items: center;
     gap: 0.35rem;
     text-decoration: none !important;
-    color: #d2ddb1;
+    color: #cfd9ed;
     font-weight: 500;
     padding: 0;
     border-radius: 0;
@@ -192,12 +181,12 @@ const introMailUrl = gmailComposeUrl({
     background: none;
     border: none;
     width: fit-content;
-    border-bottom: 1px dashed rgba(167, 192, 128, 0.44);
+    border-bottom: 1px dashed rgba(var(--accent-rgb), 0.44);
   }
 
   .contact-link:hover {
-    color: #e3f1be;
-    border-bottom-color: rgba(181, 214, 145, 0.72);
+    color: #e0eef8;
+    border-bottom-color: rgba(160, 200, 250, 0.78);
     text-decoration: none !important;
     transform: translateX(3px);
   }
@@ -207,7 +196,7 @@ const introMailUrl = gmailComposeUrl({
     flex-direction: column;
     gap: 0.7rem;
     padding: 0.2rem 0 0;
-    border-top: 1px dashed rgba(167, 192, 128, 0.3);
+    border-top: 1px dashed rgba(var(--accent-rgb), 0.3);
   }
 
   .form-group input,
@@ -215,7 +204,7 @@ const introMailUrl = gmailComposeUrl({
     width: 100%;
     padding: 0.6rem 0;
     border: none;
-    border-bottom: 1px solid rgba(167, 192, 128, 0.34);
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.34);
     border-radius: 0;
     background: none;
     color: var(--primary-text);
@@ -228,20 +217,20 @@ const introMailUrl = gmailComposeUrl({
   .form-group input:focus,
   .form-group textarea:focus {
     outline: none;
-    border-color: rgba(181, 214, 145, 0.62);
+    border-color: rgba(160, 200, 250, 0.68);
     box-shadow: none;
   }
 
   .form-group input::placeholder,
   .form-group textarea::placeholder {
-    color: #9fb08d;
+    color: #8a9bb5;
   }
 
   .submit-button {
     background: none;
-    color: #d8e7b3;
+    color: #d5e2f4;
     border: none;
-    border-bottom: 1px dashed rgba(167, 192, 128, 0.52);
+    border-bottom: 1px dashed rgba(var(--accent-rgb), 0.52);
     padding: 0.2rem 0;
     border-radius: 0;
     font-family: var(--font-display);
@@ -255,8 +244,8 @@ const introMailUrl = gmailComposeUrl({
   }
 
   .submit-button:hover {
-    color: #ebf8c8;
-    border-bottom-color: rgba(181, 214, 145, 0.72);
+    color: #eaf2fc;
+    border-bottom-color: rgba(160, 200, 250, 0.78);
     transform: translateY(-1px);
   }
 
@@ -277,7 +266,7 @@ const introMailUrl = gmailComposeUrl({
     max-width: 400px;
     font-size: var(--font-size-small);
     line-height: 1.4;
-    color: #f3f7ef;
+    color: #f3f7fb;
     backdrop-filter: var(--blur);
   }
 

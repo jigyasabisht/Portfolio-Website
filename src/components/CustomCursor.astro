@@ -25,7 +25,7 @@
     left: 0;
     width: 7px;
     height: 7px;
-    background: #eefbcf;
+    background: #e8f2ff;
     border-radius: 50%;
     pointer-events: none;
     z-index: 9999;
@@ -47,9 +47,9 @@
     left: 0;
     width: 30px;
     height: 30px;
-    border: 1px solid rgba(181, 214, 145, 0.58);
+    border: 1px solid rgba(160, 200, 250, 0.62);
     border-radius: 999px;
-    background: rgba(167, 192, 128, 0.06);
+    background: rgba(var(--accent-rgb), 0.06);
     pointer-events: none;
     z-index: 9998;
     transform: translate(-50%, -50%);
@@ -80,7 +80,7 @@
     width: 42px;
     height: 42px;
     border-color: rgba(232, 247, 194, 0.75);
-    background: rgba(167, 192, 128, 0.2);
+    background: rgba(var(--accent-rgb), 0.2);
   }
 
   .custom-cursor.pressed {
@@ -91,7 +91,7 @@
   .cursor-follower.pressed {
     width: 22px;
     height: 22px;
-    background: rgba(167, 192, 128, 0.28);
+    background: rgba(var(--accent-rgb), 0.28);
   }
 
   @media (hover: none), (pointer: coarse) {

@@ -24,8 +24,8 @@ body {
   line-height: 1.6;
   color: var(--primary-text);
   background:
-    radial-gradient(circle at 12% 10%, rgba(167, 192, 128, 0.18), transparent 44%),
-    radial-gradient(circle at 88% 22%, rgba(127, 187, 179, 0.14), transparent 40%),
+    radial-gradient(circle at 12% 10%, rgba(var(--accent-rgb), 0.2), transparent 44%),
+    radial-gradient(circle at 88% 22%, rgba(120, 175, 215, 0.16), transparent 40%),
     linear-gradient(162deg, var(--bg-color) 0%, var(--bg-elevated) 100%);
   font-size: var(--font-size-base);
   letter-spacing: 0.005em;
@@ -43,7 +43,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(167, 192, 128, 0.17) 0.8px, transparent 0.8px);
+  background-image: radial-gradient(rgba(var(--accent-rgb), 0.17) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
   opacity: 0.14;
   z-index: -3;
@@ -56,8 +56,8 @@ body::after {
   pointer-events: none;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(167, 192, 128, 0.06) 0,
-    rgba(167, 192, 128, 0.06) 16px,
+    rgba(var(--accent-rgb), 0.06) 0,
+    rgba(var(--accent-rgb), 0.06) 16px,
     transparent 16px,
     transparent 32px
   );
@@ -118,7 +118,7 @@ a {
 
 a:hover {
   opacity: 1;
-  color: #c9e7a3;
+  color: #b8d4f8;
 }
 
 a:focus-visible,
@@ -143,11 +143,11 @@ button:focus-visible {
   top: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-color), #c1df97 60%, #9bd0a5);
+  background: linear-gradient(90deg, var(--accent-color), #7aafe8 60%, #5a94d8);
   width: 0%;
   z-index: 9998;
   transition: width 0.1s ease-out;
-  box-shadow: 0 0 8px rgba(167, 192, 128, 0.4);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
 }
 
 pre, code, kbd, samp {

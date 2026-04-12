@@ -1,8 +1,7 @@
 ---
 title: "This portfolio"
-description: "Astro-powered static site: about, highlights, projects, stack, contact, and optional GitHub activity."
+description: "Astro-powered static site: about, experience, projects, stack, blogs, contact, and optional GitHub activity."
 tech: ["astro", "typescript"]
-# When the repo exists, uncomment for build-time star count:
-# github: "https://github.com/yourusername/personal-portfolio"
-order: 0
+# github: "https://github.com/jigyasabisht/personal-portfolio"
+order: 2
 ---
